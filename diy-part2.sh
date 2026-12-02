@@ -121,13 +121,14 @@ except Exception as e:
 " "$orig_mod_json" "files/usr/share/luci/menu.d/luci-mod-system.json" || true
 fi
 
-# 9. 根据 .config 动态校验是否引入 @honk apk 源
-if grep -q "CONFIG_PACKAGE_luci-app-honk=y" .config 2>/dev/null || grep -q "CONFIG_PACKAGE_honk=y" .config 2>/dev/null; then
-  mkdir -p files/etc/apk/repositories.d/
-  touch files/etc/apk/repositories.d/customfeeds.list
-  if ! grep -q "@honk" files/etc/apk/repositories.d/customfeeds.list 2>/dev/null; then
-    echo "@honk https://down.dllkids.xyz/openwrt-feed/25.12/x86_64/packages.adb" >> files/etc/apk/repositories.d/customfeeds.list
-  fi
+# 9. 根据 .config 动态精准生成 customfeeds.list（按需写入 @daed 与 @honk）
+mkdir -p files/etc/apk/repositories.d/
+: > files/etc/apk/repositories.d/customfeeds.list
+if grep -Eq "^CONFIG_PACKAGE_(luci-app-daede|daed)=y" .config 2>/dev/null; then
+  echo "@daed https://down.dllkids.xyz/openwrt-feed/25.12/x86_64/packages.adb" >> files/etc/apk/repositories.d/customfeeds.list
+fi
+if grep -Eq "^CONFIG_PACKAGE_(luci-app-honk|honk)=y" .config 2>/dev/null; then
+  echo "@honk https://down.dllkids.xyz/openwrt-feed/25.12/x86_64/packages.adb" >> files/etc/apk/repositories.d/customfeeds.list
 fi
 
 # 10. 修改lan
