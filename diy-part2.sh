@@ -95,7 +95,8 @@ fi
 if [ -d "$GITHUB_WORKSPACE/files" ]; then
   echo "--> 正在合并 files/ 文件覆盖层..."
   mkdir -p files
-  cp -r "$GITHUB_WORKSPACE/files/"* files/ 2>/dev/null || true
+  cp -a "$GITHUB_WORKSPACE/files/"* files/ 2>/dev/null || true
+  chmod 0755 files/usr/libexec/package-manager-call files/etc/uci-defaults/* 2>/dev/null || true
 fi
 
 # 8. 动态从 feeds 提取原版 luci-mod-system.json，剔除 plugins 并写入 files/ 覆盖层
