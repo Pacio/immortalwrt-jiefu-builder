@@ -73,12 +73,6 @@ for upd_sh in package/custom-apps/openwrt-daede/luci-app-daede/root/usr/share/lu
   fi
 done
 
-# 5. 修复 luci-app-honk 后台维护任务调用 nohup 导致导出备份失败 (OpenWrt busybox 环境无 nohup 命令)
-honk_rpcd="package/custom-apps/openwrt-honk/luci-app-honk/root/usr/libexec/rpcd/honk"
-if [ -f "$honk_rpcd" ]; then
-  sed -i 's/nohup \"\$JOB_RUNNER\"/\"\$JOB_RUNNER\"/g' "$honk_rpcd" 2>/dev/null || true
-fi
-
 # 6. 修复 upstream feeds 中 sms-tool-js 的 JSON 尾随逗号语法错误
 sms_json="feeds/luci/applications/luci-app-sms-tool-js/root/usr/share/luci/menu.d/luci-app-sms-tool-js.json"
 if [ -f "$sms_json" ]; then
